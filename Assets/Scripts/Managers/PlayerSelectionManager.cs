@@ -19,15 +19,6 @@ public class PlayerSelectionManager : MonoBehaviour
     private int currentID;
     [Tooltip("Set this to true if you're playtesting.")]
     public bool IsTesting;
-    private void Start()
-    {
-        ColorBlock colorBlock = CreditBack_BTN.colors;
-        colorBlock.selectedColor = Color;
-        CreditBack_BTN.colors = colorBlock;
-        Credit_BTN.colors = colorBlock;
-        StartGame_BTN.colors = colorBlock;
-    }
-
     public void StartGame()
     {
         MySceneManager.Instance.playerInputs = playerInputs;
@@ -47,8 +38,6 @@ public class PlayerSelectionManager : MonoBehaviour
         {
             if (DeviceIDs.Contains(playerInput.devices[i].deviceId)) return;
         }
-        //StartGame_BTN.Select();
-        //StartGame_BTN.image.color = StartGame_BTN.colors.selectedColor;
         PlayerSelections_IMG[currentID].color = Color.green;
         PlayerProfile_IMG[currentID].color = Color.white;
         int deviceID = playerInput.devices[0].deviceId;
