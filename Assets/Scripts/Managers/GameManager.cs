@@ -48,6 +48,10 @@ public class GameManager : MonoBehaviour
         startMinutes = Minutes;
         startSeconds = Seconds;
         Instance = this;
+        PowerIsOn = false;
+        BarricadeIsGone = false;
+        DoorIsUnlocked = false;
+        DoorIsOpen = false;
         //HazardManager.WakeUpManager();
     }
 

@@ -65,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Attack(InputAction.CallbackContext context)
     {
+        if (player.IsSnared) return;
         if (GameManager.Instance == false) return;
         if (context.canceled) return;
         if (GetComponent<Player>().IsSnared) return;
@@ -74,6 +75,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Interact(InputAction.CallbackContext context)
     {
+        if (player.IsSnared) return;
         if (GameManager.Instance != null)
         {
             DetectionArea.HighlightArea();

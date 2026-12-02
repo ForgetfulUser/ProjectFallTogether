@@ -407,8 +407,9 @@ public class Virus : MonoBehaviour
         DetectedPlayer.GetBopped();
         yield return new WaitForSeconds(3f);
         CurrentCoroutine = null;
-        if (Vector3.Distance(DetectedPlayer.transform.position, transform.position) <= NavMeshAgent.stoppingDistance && CurrentVirusState == VirusState.Chase)
-            Attack();
+        if(DetectedPlayer)
+            if (Vector3.Distance(DetectedPlayer.transform.position, transform.position) <= NavMeshAgent.stoppingDistance && CurrentVirusState == VirusState.Chase)
+                Attack();
         Animator.SetBool("IsAttacking", false);
         yield return null;
     }

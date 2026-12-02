@@ -19,6 +19,13 @@ public class PlayerSelectionManager : MonoBehaviour
     private int currentID;
     [Tooltip("Set this to true if you're playtesting.")]
     public bool IsTesting;
+
+    private void Awake()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
     public void StartGame()
     {
         MySceneManager.Instance.playerInputs = playerInputs;
