@@ -22,6 +22,12 @@ public class PlayerManager : MonoBehaviour
     public static bool HasBluePowerCell;
     public static bool HasGreenPowerCell;
 
+    private void Awake()
+    {
+        ItemTypes.Clear();
+        NoteCount = 0;
+    }
+
     public void StartManager()
     {
         foreach(var spawnPos in GetComponentsInChildren<Transform>())

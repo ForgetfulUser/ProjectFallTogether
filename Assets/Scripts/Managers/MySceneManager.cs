@@ -101,7 +101,7 @@ public class MySceneManager : MonoBehaviour
 
         TipScreen_GO.GetComponent<CanvasGroup>().alpha = 1;
 */
-        yield return new WaitForSeconds(1.7f);
+        yield return new WaitForSeconds(5f);
         // Fade it out
         GameManager_PRFB.gameObject.SetActive(true);
         GameManager_PRFB.StartGame();
